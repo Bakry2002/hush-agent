@@ -1,8 +1,28 @@
-# Hush agent
+<p align="center">
+  <a href="https://hushlogs.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
+      <img alt="Hush agent" src="docs/assets/logo-light.png" height="60">
+    </picture>
+  </a>
+</p>
 
-[![CI](https://github.com/Bakry2002/hush-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Bakry2002/hush-agent/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3ee6a0.svg)](LICENSE)
-[![Image](https://img.shields.io/badge/ghcr.io-quietlogs--agent-3ee6a0.svg)](https://github.com/users/Bakry2002/packages/container/package/quietlogs-agent)
+<p align="center"><strong>Your next outage, explained in one message.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/Bakry2002/hush-agent/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Bakry2002/hush-agent/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3ee6a0.svg"></a>
+  <a href="https://github.com/users/Bakry2002/packages/container/package/quietlogs-agent"><img alt="Image on ghcr.io" src="https://img.shields.io/badge/ghcr.io-quietlogs--agent-3ee6a0.svg"></a>
+</p>
+
+<p align="center">
+  <a href="https://hushlogs.com">Website</a> ·
+  <a href="#install">Install</a> ·
+  <a href="docs/protocol.md">What it sends</a> ·
+  <a href="https://hushlogs.com/examples">Example alerts</a>
+</p>
+
+---
 
 The open-source agent behind [Hush Logs](https://hushlogs.com). It runs next to your Docker containers, reads their
 logs and events through the Docker socket, keeps only the errors and crashes, removes secrets, groups repeats, and
