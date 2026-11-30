@@ -1,0 +1,16 @@
+# The Hush agent with Docker Compose. Set your key, then: docker compose up -d
+#   QUIETLOGS_API_KEY=ql_live_xxx docker compose -f deploy/docker-compose.yml up -d
+# Get a key at https://hushlogs.com (Settings > API keys).
+services:
+  hush-agent:
+    image: ghcr.io/bakry2002/quietlogs-agent:latest
+    container_name: quietlogs-agent
+    restart: unless-stopped
+    environment:
+      QUIETLOGS_API_KEY: ${QUIETLOGS_API_KEY:?set QUIETLOGS_API_KEY to your key from hushlogs.com}
+      # Optional: watch only these containers (comma separated). Empty = all.
+      QUIETLOGS_CONTAINERS: ${QUIETLOGS_CONTAINERS:-}
+      # Optional: "metadata" sends no log text, only error types, counts and events.
+      QUIETLOGS_SEND: ${QUIETLOGS_SEND:-errors}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro

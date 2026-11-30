@@ -1,0 +1,17 @@
+# Binaries
+/quietlogs-agent
+/hush-agent
+*.exe
+bin/
+dist/
+
+# Local settings
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

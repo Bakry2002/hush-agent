@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Problem with your account, alerts or the dashboard
+    url: mailto:support@hushlogs.com
+    about: The hosted service at hushlogs.com isn't in this repository; email support instead.
+  - name: Security problem
+    url: https://github.com/Bakry2002/hush-agent/security/advisories/new
+    about: Please report privately, not as an issue.

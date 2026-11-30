@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>hush-agent</Name>
+  <Repository>ghcr.io/bakry2002/quietlogs-agent:latest</Repository>
+  <Registry>https://github.com/users/Bakry2002/packages/container/package/quietlogs-agent</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://hushlogs.com</Support>
+  <Project>https://github.com/Bakry2002/hush-agent</Project>
+  <Overview>Hush watches the Docker containers on your Unraid server and sends one plain-English message to Slack, Discord, Teams, Telegram or email when one crashes, runs out of memory or starts throwing errors: what broke, why, how to fix it, and which update caused it. Secrets are removed before anything leaves the server, and the agent opens no ports. Needs a free account and an API key from hushlogs.com.</Overview>
+  <Category>Tools: Status:Stable</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/Bakry2002/hush-agent/main/unraid/hush-agent.xml</TemplateURL>
+  <Icon>https://hushlogs.com/icon-512.png</Icon>
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+  <Requires>A free Hush account. Create an API key at https://hushlogs.com (Settings &gt; API keys) and paste it below.</Requires>
+  <Config Name="API key" Target="QUIETLOGS_API_KEY" Default="" Mode="" Description="Your Hush API key (starts with ql_live_)." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Endpoint" Target="QUIETLOGS_ENDPOINT" Default="https://blissful-cod-10.convex.site" Mode="" Description="Where the agent sends errors. Leave as it is." Type="Variable" Display="advanced" Required="true" Mask="false">https://blissful-cod-10.convex.site</Config>
+  <Config Name="Only these containers" Target="QUIETLOGS_CONTAINERS" Default="" Mode="" Description="Optional. Container names separated by commas. Empty watches every container." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Send" Target="QUIETLOGS_SEND" Default="errors|metadata" Mode="" Description="errors: error lines (secrets removed). metadata: only error types and counts, no log text." Type="Variable" Display="advanced" Required="false" Mask="false">errors</Config>
+  <Config Name="Docker socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Read-only access to read container logs and events." Type="Path" Display="advanced-hide" Required="true" Mask="false">/var/run/docker.sock</Config>
+</Container>

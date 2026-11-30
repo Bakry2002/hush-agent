@@ -1,0 +1,38 @@
+# Demo containers that produce realistic errors, for testing the real install flow.
+# They are NOT the agent: run the agent with the command from the dashboard, choosing
+# "Only some" containers: ql-demo-noisy, ql-demo-crasher
+#
+#   docker compose -f docker-compose.demo.yml up -d     # start
+#   docker start ql-demo-crasher                         # crash it again (exit 137)
+#   docker compose -f docker-compose.demo.yml down       # stop
+name: quietlogs-demo
+
+services:
+  noisy:
+    container_name: ql-demo-noisy
+    image: alpine:3.20
+    command:
+      - sh
+      - -c
+      - |
+        sleep 5
+        i=0
+        while true; do
+          i=$$((i+1))
+          echo "INFO GET /users 200 in $${i}ms"
+          echo "Error: connect ECONNREFUSED 172.18.0.4:6379" >&2
+          echo "    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1555:16)" >&2
+          if [ $$((i % 10)) -eq 0 ]; then
+            printf 'Traceback (most recent call last):\n  File "/app/worker.py", line 42, in process\n    total = order["amount"] / order["qty"]\nZeroDivisionError: division by zero\n' >&2
+          fi
+          if [ $$((i % 15)) -eq 0 ]; then
+            echo "FATAL: password authentication failed for user \"app\" password=hunter22" >&2
+          fi
+          sleep 3
+        done
+
+  crasher:
+    container_name: ql-demo-crasher
+    image: alpine:3.20
+    restart: "no"
+    command: ["sh", "-c", "sleep 20; echo 'Killed process 1234 (node) total-vm:2048000kB, anon-rss:1900000kB'; exit 137"]

@@ -1,0 +1,15 @@
+*.exe
+bin/
+dist/
+docker-compose*.yml
+README.md
+.git
+docs/
+examples/
+deploy/
+unraid/
+github/
+.github/
+*.md
+ca_profile.xml
+LICENSE

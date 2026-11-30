@@ -1,0 +1,62 @@
+# Local test loop: agent -> mockserver, with two containers that produce errors.
+#   docker compose -f docker-compose.dev.yml up --build
+# Watch the "mockserver" lines: batches arrive every 5 seconds.
+name: quietlogs-dev
+
+services:
+  mockserver:
+    build: { context: ., target: mockserver }
+    # mockserver prints the errors it receives; without this the agent would re-send them forever
+    labels: { quietlogs.ignore: "true" }
+    environment:
+      MOCK_API_KEY: ql_test_devkey123
+    ports: ["9090:9090"]
+
+  agent:
+    build: { context: ., target: agent, args: { VERSION: 0.1.0-dev } }
+    environment:
+      QUIETLOGS_API_KEY: ql_test_devkey123
+      QUIETLOGS_ENDPOINT: http://mockserver:9090
+      QUIETLOGS_SERVER_NAME: dev-laptop
+      QUIETLOGS_BATCH_INTERVAL: 5s
+      QUIETLOGS_DEBUG: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [mockserver]
+
+  # Prints a mix of normal lines, repeated errors, stack traces and a leaked secret.
+  noisy:
+    image: alpine:3.20
+    labels: { purpose: quietlogs-test }
+    command:
+      - sh
+      - -c
+      - |
+        sleep 3
+        i=0
+        while true; do
+          i=$$((i+1))
+          echo "INFO GET /users 200 in $${i}ms"
+          echo "ERROR: connect ECONNREFUSED 10.0.0.$$((i % 9)):6379" >&2
+          echo "    at TCPConnectWrap.afterConnect (node:net:1555:16)" >&2
+          if [ $$((i % 3)) -eq 0 ]; then
+            printf 'Traceback (most recent call last):\n  File "/app/main.py", line 10, in <module>\n    main()\nValueError: bad input %s\n' "$$i" >&2
+          fi
+          if [ $$((i % 5)) -eq 0 ]; then
+            echo "FATAL login failed password=hunter22 user=admin@example.com" >&2
+          fi
+          echo "Completed with 0 errors"
+          sleep 2
+        done
+
+  # Crashes twice so you can see die/restart events.
+  crasher:
+    image: alpine:3.20
+    restart: on-failure:2
+    command: ["sh", "-c", "sleep 12; echo 'panic: runtime error: index out of range [3] with length 3'; exit 2"]
+
+  # Proves the ignore label works: its errors must NOT reach the mockserver.
+  ignored:
+    image: alpine:3.20
+    labels: { quietlogs.ignore: "true" }
+    command: ["sh", "-c", "while true; do echo 'ERROR this container is ignored'; sleep 3; done"]
